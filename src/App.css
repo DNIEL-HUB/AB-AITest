@@ -1,0 +1,94 @@
+:root {
+  --bg: #f4f4f9;           /* light neutral background */
+  --card: #ffffff;          /* white cards for answers */
+  --muted: #555555;         /* muted text */
+  --accent: #2a9d8f;        /* buttons / highlights */
+  --glass: rgba(255,255,255,0.8); /* semi-transparent panel */
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; font-family: 'Inter', sans-serif; }
+
+body {
+  background: var(--bg);
+  color: #222222;
+}
+
+.app-container {
+  max-width: 980px;
+  margin: 28px auto;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+}
+
+header .tag {
+  margin: 0;
+  color: var(--muted);
+}
+
+.info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.info input[type="text"] {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #222;
+}
+
+.answers {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.answer-card {
+  flex: 1;
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  cursor: pointer;
+  border: 1px solid #ddd;
+  transition: transform 0.1s ease;
+}
+
+.answer-card:hover {
+  transform: translateY(-2px);
+}
+
+.progress {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+h2 {
+  margin-bottom: 12px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .answers {
+    flex-direction: column;
+  }
+  .answer-card {
+    padding: 14px;
+  }
+}

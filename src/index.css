@@ -1,0 +1,417 @@
+/* ===================================================
+    App.css — Full stylesheet (light + dark + toggle)
+    UW Husky palette:
+      Purple1: #32006e
+      Purple2: #4b2e83
+      Gold:    #b7a57a
+      Gold2:   #85754d
+      Gold3:   #ffc700
+    =================================================== */
+
+/* -------------------------
+    Theme variables (Light)
+    ------------------------- */
+:root{
+  --purple-1: #32006e;    /* darkest purple */
+  --purple-2: #4b2e83;    /* main purple */
+  --gold:     #b7a57a;
+  --gold-2:   #85754d;
+  --gold-3:   #ffc700;    /* bright gold accent */
+
+  --bg:             #f6f7fb; /* page background (light) */
+  --card-bg:        #ffffff;
+  --text:           #111111;
+  --muted:          #6b6b6b;
+  --border:         #e6e6e9;
+  --control-bg:     #fff;
+
+  /* Button defaults */
+  --btn-bg:         var(--purple-2);
+  --btn-text:       #ffffff;
+  --btn-hover:      var(--purple-1);
+
+  /* Option (choice) defaults */
+  --option-bg:      var(--gold);
+  --option-text:    #111111;
+  --option-border:  var(--gold-2);
+
+  /* Status Colors (Light Mode) */
+  --status-success-color: #2e7d32;
+  --status-fail-color:    #c62828;
+
+  --focus-ring:     rgba(75,46,131,0.18);
+  --shadow:         0 6px 20px rgba(50,0,110,0.08);
+}
+
+/* -------------------------
+    Dark theme variables
+    (applied when body has data-theme="dark")
+    ------------------------- */
+body[data-theme="dark"] {
+  --bg:             #0f0f14;
+  --card-bg:        #16161b;
+  --text:           #eaeaea;
+  --muted:          #999999;
+  --border:         #222227;
+  --control-bg:     #1c1c22;
+
+  --btn-bg:         var(--gold-2);
+  --btn-text:       #000000;
+  --btn-hover:      var(--gold-3);
+
+  --option-bg:      rgba(183,165,122,0.12); /* subtle gold hint */
+  --option-text:    #f6f3ea;
+  --option-border:  rgba(135,117,77,0.25);
+
+  /* Status Colors (Dark Mode) */
+  --status-success-color: #8bc34a; /* Brighter Green */
+  --status-fail-color:    #ef5350; /* Brighter Red */
+
+  --focus-ring:     rgba(255,199,0,0.12);
+  --shadow:         0 6px 20px rgba(0,0,0,0.6);
+}
+
+/* -------------------------
+    Global base styles
+    ------------------------- */
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms ease, color 220ms ease;
+  line-height: 1.5;
+}
+
+/* App container */
+.App {
+  max-width: 920px;
+  margin: 32px auto;
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  text-align: center; /* FIXED: Centered instructions */
+}
+
+/* Header / Title area */
+header.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+h1.app-title-text {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--purple-2); /* Default/Light Mode color */
+  transition: color 220ms ease;
+}
+
+/* FIXED: Title color for Dark Mode */
+body[data-theme="dark"] h1.app-title-text {
+  color: var(--gold-3); /* Switches to bright gold/yellow in dark mode */
+}
+
+
+/* Theme toggle */
+.theme-toggle {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.theme-toggle:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+/* Identity box (name + anonymous) */
+.identity-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 18px 0;
+  flex-wrap: wrap;
+  justify-content: center; /* Centering children horizontally */
+}
+
+.identity-box label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.identity-box input[type="text"] {
+  min-width: 220px;
+  max-width: 360px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--purple-2);
+  background: var(--control-bg);
+  color: var(--text);
+  font-size: 0.98rem;
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+}
+.identity-box input[type="text"]:focus {
+  outline: none;
+  border-color: var(--gold-3);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+/* Name error */
+.name-error {
+  color: var(--status-fail-color); /* Use variable for consistency */
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+/* Progress */
+.progress {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* Question card */
+.question {
+  background: var(--purple-2);
+  color: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(75,46,131,0.08);
+}
+
+/* Question header */
+.question h3 {
+  margin: 0 0 8px 0;
+  color: #fff;
+  font-size: 1rem;
+}
+
+/* Option container */
+.option-container {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  justify-content: center; /* Ensures options stay centered */
+}
+
+/* Option (clickable card) */
+.option {
+  flex: 1;
+  background: var(--option-bg);
+  color: var(--option-text);
+  border: 2px solid var(--option-border);
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 150ms ease, background-color 160ms ease, box-shadow 120ms;
+  user-select: none;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+}
+
+.option:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* Hover & active colors for light/dark mode */
+body:not([data-theme="dark"]) .option:hover {
+  background: var(--gold-3);
+  color: #000;
+}
+body[data-theme="dark"] .option:hover {
+  background: rgba(255,199,0,0.18);
+  color: var(--text); /* Set color to text variable for readability */
+}
+
+/* keyboard focus */
+.option:focus,
+.option:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--focus-ring);
+  transform: translateY(-3px);
+}
+
+/* Buttons (.btn used in JSX) */
+button.btn,
+button {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin: 10px 6px 0 0;
+  transition: background-color 160ms ease, transform 80ms ease;
+}
+
+button.btn:hover,
+button:hover {
+  transform: translateY(-3px);
+  background: var(--btn-hover);
+}
+
+button.btn:active,
+button:active {
+  transform: translateY(0);
+}
+
+/* Disabled button */
+button[disabled] {
+  opacity: 0.56;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Results area */
+.results {
+  text-align: center;
+  padding: 8px;
+}
+
+.results h2 {
+  color: var(--purple-1); /* Light Mode color */
+  margin-top: 0;
+}
+
+/* FIXED: Results heading color in Dark Mode */
+body[data-theme="dark"] .results h2 {
+  color: var(--gold-3); /* Bright gold in dark mode */
+}
+
+/* FIXED: Paragraph text color in Dark Mode (e.g., "you scored..." text) */
+body[data-theme="dark"] .App p {
+    color: var(--text); 
+}
+
+/* FIXED: Detailed Breakdown h3 color in Dark Mode */
+body[data-theme="dark"] .detailed h3 {
+    color: var(--text);
+}
+
+
+.results .detailed {
+  margin: 18px auto 12px;
+  max-width: 680px;
+  text-align: left;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+/* Detailed list */
+.results .detailed ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.results .detailed li {
+  padding: 8px 6px;
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.results .detailed li:last-child { border-bottom: none; }
+
+/* Status text (Uses light mode colors by default) */
+.status-success { color: var(--status-success-color); font-weight: 700; }
+.status-fail    { color: var(--status-fail-color); font-weight: 700; }
+
+/* FIXED: Status text colors in Dark Mode (uses the updated light color variables) */
+body[data-theme="dark"] .status-success {
+    color: var(--status-success-color); 
+}
+body[data-theme="dark"] .status-fail {
+    color: var(--status-fail-color);
+}
+
+
+/* Small helper text */
+.small-muted { color: var(--muted); font-size: 0.9rem; }
+
+/* Accessibility: visible focus outlines for interactive elements */
+a:focus, button:focus, input:focus, .option:focus { box-shadow: 0 0 0 4px var(--focus-ring); }
+
+/* Pair view (if used elsewhere) */
+.pairs-container {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pair {
+  display: flex;
+  gap: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.column {
+  flex: 1;
+  padding: 8px;
+  border-left: 4px solid var(--accent-color, var(--purple-2));
+  border-radius: 6px;
+  background: rgba(75,46,131,0.02);
+}
+
+/* Muted safe text on gold backgrounds (ensure contrast) */
+.column p { margin: 0; color: var(--text); }
+
+/* Responsive: stack options vertically on narrow screens */
+@media (max-width: 760px) {
+  .option-container { flex-direction: column; }
+  .pair { flex-direction: column; }
+  .identity-box { flex-direction: column; align-items: stretch; }
+  .identity-box input[type="text"] { width: 100%; max-width: 100%; }
+  .App { margin: 16px; padding: 16px; }
+}
+
+/* Small screens: bigger touch targets */
+@media (max-width: 420px) {
+  .option { padding: 16px; min-height: 84px; font-size: 1rem; }
+  button, .theme-toggle { padding: 12px 14px; font-size: 1rem; }
+}
+
+/* Utility helpers (optional) */
+.hidden { display: none !important; }
+.center { text-align: center; }
+
+/* End of stylesheet */
