@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/AB-AITest/static/css/main.a48e2df7.css",
+    "main.js": "/AB-AITest/static/js/main.986fa758.js",
+    "index.html": "/AB-AITest/index.html",
+    "main.a48e2df7.css.map": "/AB-AITest/static/css/main.a48e2df7.css.map",
+    "main.986fa758.js.map": "/AB-AITest/static/js/main.986fa758.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.a48e2df7.css",
+    "static/js/main.986fa758.js"
+  ]
+}
